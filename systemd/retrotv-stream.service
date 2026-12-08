@@ -1,0 +1,35 @@
+[Unit]
+Description=RetroTV Stream private media server
+After=network.target
+[Service]
+Type=simple
+User=retrotv-stream
+Group=retrotv-stream
+WorkingDirectory=/opt/retrotv-stream
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -u /opt/retrotv-stream/server.py serve
+Restart=on-failure
+RestartSec=5
+StateDirectory=retrotv-stream
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadOnlyPaths=/media
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TasksMax=80
+MemoryMax=512M
+[Install]
+WantedBy=multi-user.target

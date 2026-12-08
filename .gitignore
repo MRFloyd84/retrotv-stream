@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.jks
+*.keystore
+*.sqlite3*
+*.db*
+.env
+local.properties
+.gradle/
+**/build/
+dist/

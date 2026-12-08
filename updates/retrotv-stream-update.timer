@@ -1,0 +1,9 @@
+[Unit]
+Description=Check RetroTV Stream releases daily
+[Timer]
+OnCalendar=*-*-* 04:30:00
+RandomizedDelaySec=5min
+Persistent=false
+Unit=retrotv-stream-update.service
+[Install]
+WantedBy=timers.target

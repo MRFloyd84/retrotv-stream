@@ -1,0 +1,8 @@
+[Unit]
+Description=Refresh RetroTV Stream catalogue every 30 minutes
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=30min
+Unit=retrotv-stream-export.service
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,8 @@
+RetroTV Stream 0.9.1 – Testbericht
+PASS: python3 updates/test_updater.py – 9 Tests, echte RSA-Signaturen und ZIP-Prüfung, manipulierte Daten, signierter Pfadausbruch, Versionsprüfung, GitHub-API-Antwort simuliert, atomarer Linux-Verzeichnistausch mit Testdaten, Rollback bei simuliertem Startfehler, Wiederherstellung nach simuliertem Transaktionsabbruch.
+PASS: python3 test_stream.py – 9 lokale HTTP-Integrationstests (inkl. Versionsanzeige, no-store und Media-Idle-Status), Benutzertrennung, Auth, Range, Suche, Cover, Rechte.
+PASS: python3 test_video.py – synthetisches H.264/AAC-MP4, authentifizierter HTTP-Stream, Seek und Dekodierung.
+PASS: Lokales Release-Paket über publish.py mit temporärem RSA-Schlüssel erstellt und Signatur mit OpenSSL geprüft. Kein realer GitHub-Upload.
+PASS: Python-, JS- und Shell-Syntaxprüfungen.
+NICHT GETESTET: echter GitHub-Download / Release-Erstellung, GitHub Actions auf tatsächlichem Repository, Systemd-Installation/Restart auf Mini-PC (in Rollback-Tests simuliert), echter Stromausfall, native Android-APK-Build/Signatur, TV-WebView und grafischer Browser (v0.9.0 Browserprüfung durch Testumgebung blockiert), WAN/Tailscale, parallele Last auf dem N95.
+NICHT IMPLEMENTIERT: privates GitHub-Release-Repository, Selbstupdate des Root-Updaters, nicht rückwärtskompatible DB-Migrationen, native APK-Autoinstallation, Remux/Transcoding, externe Live-TV-Sender, native Tizen/webOS/VIDAA-App. HTTP-Idle ist eine Heuristik und keine Garantie, dass kein Client noch puffert.

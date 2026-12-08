@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+def configuredServer = providers.gradleProperty('serverUrl').orElse('').get()
+if (configuredServer && !(configuredServer ==~ /https:\/\/[a-zA-Z0-9.-]+\.ts\.net/)) { throw new GradleException('serverUrl must be an HTTPS Tailscale hostname') }
+def releaseStore = System.getenv('RTV_ANDROID_KEYSTORE')
+def releaseStorePass = System.getenv('RTV_ANDROID_STORE_PASSWORD')
+def releaseAlias = System.getenv('RTV_ANDROID_KEY_ALIAS')
+def releaseKeyPass = System.getenv('RTV_ANDROID_KEY_PASSWORD')
+def signingInputs = [releaseStore, releaseStorePass, releaseAlias, releaseKeyPass]
+if (signingInputs.any { it } && !signingInputs.every { it }) { throw new GradleException('All four RTV_ANDROID signing variables are required') }
+android {
+    if (signingInputs.every { it }) {
+        signingConfigs {
+            privateRelease {
+                storeFile file(releaseStore)
+                storePassword releaseStorePass
+                keyAlias releaseAlias
+                keyPassword releaseKeyPass
+            }
+        }
+        buildTypes { release { signingConfig signingConfigs.privateRelease } }
+    }
+    buildFeatures { buildConfig true }
+    namespace 'de.retrotv.stream'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'de.retrotv.stream'
+        minSdk 26
+        targetSdk 35
+        versionCode 901
+        versionName '0.9.1'
+        buildConfigField 'String', 'DEFAULT_SERVER', '"' + configuredServer + '"'
+    }
+}
